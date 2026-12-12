@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TargetKu - Nature Edition</title>
+    <!-- Telegram Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        linen: '#F4F6F0',
+                        ivory: '#FCFDFB',
+                        sageBorder: '#DCE5D8',
+                        forest: '#2A5934',
+                        forestDark: '#1E4226',
+                        sageLeaf: '#5C8D67',
+                        sageLight: '#E8F0E6',
+                        amberSun: '#D68C45',
+                        amberLight: '#FDF3E7',
+                        pineText: '#1B3022',
+                        mossMuted: '#5B7062',
+                        stoneSoft: '#E6ECE3',
+                    },
+                    boxShadow: {
+                        'nature': '0 10px 30px -8px rgba(42, 89, 52, 0.08), 0 4px 12px -4px rgba(27, 48, 34, 0.04)',
+                        'nature-sm': '0 4px 14px -2px rgba(42, 89, 52, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F6F0;
+            color: #1B3022;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(92, 141, 103, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 90% 85%, rgba(214, 140, 69, 0.06) 0%, transparent 45%);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5D3C0;
+            border-radius: 9999px;
+        }
+
+        /* Smooth circular SVG progress */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.35s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* Checkbox check pop animation */
+        @keyframes leafPop {
+            0% { transform: scale(0.8); }
+            55% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        .animate-leaf-pop {
+            animation: leafPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Smooth tab panel fade-in */
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-animate {
+            animation: fadeSlide 0.25s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-forest/15 selection:text-forest">
+
+    <!-- Mobile-First Centered Container (max-width 480px) -->
+    <div class="max-w-[480px] mx-auto min-h-screen flex flex-col justify-between px-4 py-5 pb-10">
+        
+        <div>
+            <!-- 1. DECORATIVE BOTANICAL HEADER -->
+            <header class="relative overflow-hidden bg-ivory border border-sageBorder rounded-[24px] p-5 mb-5 shadow-nature">
+                <!-- Decorative Botanical Leaf SVG Illustrations (Top Right & Bottom Left) -->
+                <svg class="absolute -top-3 -right-3 w-28 h-28 text-sageLeaf/15 pointer-events-none" viewBox="0 0 120 120" fill="none">
+                    <path d="M105 15C65 18 32 45 25 95C68 92 98 62 105 15Z" fill="currentColor"/>
+                    <path d="M105 15C75 45 50 70 25 95" stroke="#2A5934" stroke-width="2" stroke-linecap="round" stroke-opacity="0.25"/>
+                    <path d="M68 48C56 46 47 40 43 32" stroke="#2A5934" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.2"/>
+                    <path d="M52 66C55 76 62 83 71 86" stroke="#2A5934" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.2"/>
+                </svg>
+                <svg class="absolute -bottom-5 -left-4 w-20 h-20 text-forest/10 rotate-45 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                    <path d="M50 10C25 25 15 55 50 90C85 55 75 25 50 10Z" fill="currentColor"/>
+                </svg>
+
+                <div class="relative z-10 flex items-start justify-between gap-3">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sageLight/80 border border-sageBorder text-[11px] font-semibold text-forest mb-2">
+                            <span class="w-2 h-2 rounded-full bg-forest animate-pulse"></span>
+                            <span id="current-date">Memuat tanggal...</span>
+                        </div>
+                        <h1 class="text-xl font-extrabold text-pineText tracking-tight">
+                            Halo, <span id="user-name" class="text-forest">Bro</span>! 🌿
+                        </h1>
+                        <p class="text-xs text-mossMuted mt-0.5">Tumbuhkan kebiasaan baik selangkah demi selangkah.</p>
+                    </div>
+
+                    <!-- Streak Pill -->
+                    <div class="flex flex-col items-end shrink-0">
+                        <div class="flex items-center gap-1.5 bg-amberLight border border-amberSun/30 text-amberSun px-3 py-1.5 rounded-2xl text-xs font-bold shadow-nature-sm">
+                            <span>🌱</span>
+                            <span id="streak-badge">6 Hari</span>
+                        </div>
+                        <span class="text-[10px] font-medium text-mossMuted mt-1.5">TargetKu Nature</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 2. TARGET HARI INI (INTERACTIVE CHECKLIST) -->
+            <section class="bg-ivory border border-sageBorder rounded-[24px] p-5 mb-5 shadow-nature">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h2 class="text-base font-extrabold text-pineText flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-xl bg-sageLight text-forest flex items-center justify-center text-sm">🍃</span>
+                            <span>Target Hari Ini</span>
+                        </h2>
+                        <p class="text-xs text-mossMuted mt-0.5">Centang target untuk update laporan otomatis</p>
+                    </div>
+                    <span id="mini-counter" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-sageLight text-forest border border-sageBorder">
+                        0/0 Selesai
+                    </span>
+                </div>
+
+                <!-- Organic Progress Bar -->
+                <div class="w-full bg-stoneSoft h-2.5 rounded-full overflow-hidden mb-4 p-0.5 border border-sageBorder/60">
+                    <div id="top-progress-bar" class="h-full bg-sageLeaf transition-all duration-500 rounded-full" style="width: 0%"></div>
+                </div>
+
+                <!-- Add New Target Form -->
+                <form id="add-task-form" class="flex flex-col gap-2.5 mb-4">
+                    <div class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="task-input" 
+                            placeholder="Tulis target baru hari ini..." 
+                            class="flex-1 bg-linen/80 border border-sageBorder focus:border-forest focus:bg-ivory focus:ring-2 focus:ring-forest/15 rounded-2xl px-3.5 py-2.5 text-sm text-pineText placeholder-mossMuted/60 outline-none transition"
+                            required
+                        >
+                        <select 
+                            id="task-category" 
+                            aria-label="Kategori Target"
+                            class="bg-linen/80 border border-sageBorder focus:border-forest focus:bg-ivory rounded-2xl px-3 py-2.5 text-xs font-semibold text-pineText outline-none cursor-pointer transition"
+                        >
+                            <option value="Kerja">🌲 Kerja</option>
+                            <option value="Belajar">📖 Belajar</option>
+                            <option value="Kesehatan">🌿 Sehat</option>
+                            <option value="Pribadi">☀️ Pribadi</option>
+                        </select>
+                    </div>
+                    <button 
+                        type="submit" 
+                        class="w-full bg-forest hover:bg-forestDark active:scale-[0.99] text-ivory font-bold text-sm py-3 rounded-2xl transition shadow-nature-sm flex items-center justify-center gap-1.5"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                        </svg>
+                        <span>Tambah Target Hari Ini</span>
+                    </button>
+                </form>
+
+                <!-- Checklist Container -->
+                <ul id="task-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-0.5">
+                    <!-- Rendered dynamically via JavaScript -->
+                </ul>
+            </section>
+
+            <!-- 3. REPORTING DASHBOARD (HARIAN, MINGGUAN, BULANAN) -->
+            <section class="bg-ivory border border-sageBorder rounded-[24px] p-5 shadow-nature">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-extrabold text-pineText flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-xl bg-sageLight text-forest flex items-center justify-center text-sm">📊</span>
+                        <span>Dashboard Laporan</span>
+                    </h2>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-forest bg-sageLight border border-sageBorder px-2.5 py-1 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-forest animate-ping"></span>
+                        Live Sync
+                    </span>
+                </div>
+
+                <!-- 3 Interactive Nature Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 bg-linen p-1.5 rounded-2xl border border-sageBorder mb-4">
+                    <button 
+                        type="button"
+                        data-tab="harian" 
+                        class="tab-btn py-2 text-xs font-bold rounded-xl transition-all bg-forest text-ivory shadow-sm"
+                    >
+                        Harian
+                    </button>
+                    <button 
+                        type="button"
+                        data-tab="mingguan" 
+                        class="tab-btn py-2 text-xs font-semibold rounded-xl transition-all text-mossMuted hover:text-pineText"
+                    >
+                        Mingguan
+                    </button>
+                    <button 
+                        type="button"
+                        data-tab="bulanan" 
+                        class="tab-btn py-2 text-xs font-semibold rounded-xl transition-all text-mossMuted hover:text-pineText"
+                    >
+                        Bulanan
+                    </button>
+                </div>
+
+                <!-- TAB 1: LAPORAN HARIAN -->
+                <div id="tab-harian" class="tab-content tab-animate space-y-4">
+                    <!-- Dynamic Status Banner -->
+                    <div id="daily-status-banner" class="p-3.5 rounded-2xl border text-xs font-bold flex items-center justify-between transition-all">
+                        <span id="daily-status-text">Memuat status...</span>
+                        <span id="daily-status-badge" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold shrink-0">0%</span>
+                    </div>
+
+                    <!-- Circular SVG Progress Ring & 3 Metric Cards -->
+                    <div class="bg-linen/70 border border-sageBorder rounded-[20px] p-4">
+                        <div class="flex items-center justify-between gap-4">
+                            <!-- Animated Forest Green SVG Progress Ring -->
+                            <div class="relative w-28 h-28 flex items-center justify-center shrink-0">
+                                <svg class="w-28 h-28" viewBox="0 0 100 100">
+                                    <circle 
+                                        class="text-stoneSoft stroke-current" 
+                                        stroke-width="10" 
+                                        cx="50" cy="50" r="40" 
+                                        fill="transparent"
+                                    ></circle>
+                                    <circle 
+                                        id="daily-ring-circle"
+                                        class="progress-ring__circle stroke-current text-forest" 
+                                        stroke-width="10" 
+                                        stroke-linecap="round" 
+                                        cx="50" cy="50" r="40" 
+                                        fill="transparent"
+                                        stroke-dasharray="251.2"
+                                        stroke-dashoffset="251.2"
+                                    ></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span id="daily-ring-percent" class="text-xl font-extrabold text-pineText">0%</span>
+                                    <span class="text-[10px] font-semibold text-mossMuted">Tercapai</span>
+                                </div>
+                            </div>
+
+                            <!-- 3 Metric Cards (Tercapai, Tersisa, Total Target) -->
+                            <div class="grid grid-cols-1 gap-2 flex-1">
+                                <div class="flex items-center justify-between bg-ivory border border-sageBorder px-3 py-2 rounded-xl">
+                                    <span class="text-xs font-medium text-forest flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-forest"></span>Tercapai
+                                    </span>
+                                    <span id="stat-done" class="text-sm font-extrabold text-forest">0</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-ivory border border-sageBorder px-3 py-2 rounded-xl">
+                                    <span class="text-xs font-medium text-amberSun flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-amberSun"></span>Tersisa
+                                    </span>
+                                    <span id="stat-left" class="text-sm font-extrabold text-amberSun">0</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-ivory border border-sageBorder px-3 py-2 rounded-xl">
+                                    <span class="text-xs font-medium text-mossMuted flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-mossMuted"></span>Total Target
+                                    </span>
+                                    <span id="stat-total" class="text-sm font-extrabold text-pineText">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Button: Send Daily Report to Telegram Bot -->
+                    <button 
+                        id="send-telegram-btn"
+                        type="button"
+                        class="w-full bg-forest hover:bg-forestDark active:scale-[0.99] text-ivory font-bold text-sm py-3.5 rounded-2xl transition shadow-nature-sm flex items-center justify-center gap-2"
+                    >
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                        <span>Kirim Laporan ke Bot Telegram</span>
+                    </button>
+                </div>
+
+                <!-- TAB 2: LAPORAN MINGGUAN -->
+                <div id="tab-mingguan" class="tab-content tab-animate hidden space-y-4">
+                    <!-- 3 Weekly Summary Metrics -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-linen/80 border border-sageBorder p-3 rounded-2xl text-center">
+                            <p class="text-[10px] font-semibold text-mossMuted">Rata-rata</p>
+                            <p id="weekly-avg" class="text-lg font-extrabold text-forest mt-0.5">0%</p>
+                        </div>
+                        <div class="bg-linen/80 border border-sageBorder p-3 rounded-2xl text-center">
+                            <p class="text-[10px] font-semibold text-mossMuted">Hari 100%</p>
+                            <p id="weekly-perfect" class="text-lg font-extrabold text-sageLeaf mt-0.5">0/7</p>
+                        </div>
+                        <div class="bg-linen/80 border border-sageBorder p-3 rounded-2xl text-center">
+                            <p class="text-[10px] font-semibold text-mossMuted">Tugas Selesai</p>
+                            <p id="weekly-tasks-done" class="text-lg font-extrabold text-amberSun mt-0.5">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Evaluation Banner -->
+                    <div id="weekly-eval-banner" class="p-3 rounded-2xl bg-sageLight/70 border border-sageBorder text-xs text-pineText font-medium flex items-center gap-2.5">
+                        <span id="weekly-eval-icon" class="text-base">🌿</span>
+                        <span id="weekly-eval-text">Evaluasi mingguan sedang dihitung...</span>
+                    </div>
+
+                    <!-- 7-Day Interactive Vertical Bar Chart -->
+                    <div class="bg-linen/70 border border-sageBorder rounded-[20px] p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold text-pineText">Grafik Mingguan (Sen - Min)</span>
+                            <div class="flex items-center gap-2.5 text-[10px] font-semibold text-mossMuted">
+                                <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-forest inline-block"></i>100%</span>
+                                <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-amberSun inline-block"></i>Sebagian</span>
+                            </div>
+                        </div>
+                        <div id="weekly-chart" class="grid grid-cols-7 gap-2 items-end h-36 pt-3">
+                            <!-- Bars injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: LAPORAN BULANAN -->
+                <div id="tab-bulanan" class="tab-content tab-animate hidden space-y-4">
+                    <!-- Monthly Summary Metrics -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-linen/80 border border-sageBorder p-3 rounded-2xl">
+                            <p class="text-[11px] font-semibold text-mossMuted">Rata-rata Bulan Ini</p>
+                            <p id="monthly-avg" class="text-xl font-extrabold text-forest mt-0.5">0%</p>
+                        </div>
+                        <div class="bg-linen/80 border border-sageBorder p-3 rounded-2xl">
+                            <p class="text-[11px] font-semibold text-mossMuted">Hari Sempurna (100%)</p>
+                            <p id="monthly-perfect" class="text-xl font-extrabold text-sageLeaf mt-0.5">0 Hari</p>
+                        </div>
+                    </div>
+
+                    <!-- 30-Day Nature Calendar Heatmap -->
+                    <div class="bg-linen/70 border border-sageBorder rounded-[20px] p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold text-pineText">Kalender 30 Hari Terakhir</span>
+                            <div class="flex items-center gap-2 text-[10px] font-semibold text-mossMuted">
+                                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-forest inline-block"></i>100%</span>
+                                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-amberSun inline-block"></i>Sebagian</span>
+                                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-stoneSoft border border-sageBorder inline-block"></i>0%</span>
+                            </div>
+                        </div>
+
+                        <div id="monthly-heatmap" class="grid grid-cols-6 gap-1.5">
+                            <!-- 30 Day boxes injected via JS -->
+                        </div>
+
+                        <!-- Interactive Detail Card Below Calendar -->
+                        <div id="heatmap-detail" class="mt-3.5 bg-ivory border border-sageBorder rounded-2xl p-3 transition-all">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-pineText">📅 Pilih tanggal di atas</span>
+                                <span class="text-[11px] font-semibold text-mossMuted">Detail Harian</span>
+                            </div>
+                            <p class="text-[11px] text-mossMuted mt-1">Ketuk salah satu kotak tanggal untuk melihat persentase dan ringkasan targetnya.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 4. FOOTER -->
+        <footer class="mt-6 text-center space-y-2">
+            <button 
+                id="reset-demo-btn" 
+                type="button" 
+                class="text-xs font-medium text-mossMuted hover:text-forest underline underline-offset-4 transition"
+            >
+                Reset Data Contoh
+            </button>
+            <p class="text-[11px] text-mossMuted/75">TargetKu Nature Edition • Telegram Mini App</p>
+        </footer>
+    </div>
+
+    <!-- Fallback Preview Modal (When tested in a regular browser or previewing sent report) -->
+    <div id="report-modal" class="fixed inset-0 z-50 bg-pineText/40 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-ivory border border-sageBorder rounded-[24px] max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-sageLight text-forest flex items-center justify-center text-base">📨</span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-pineText">Ringkasan Laporan Bot</h3>
+                        <p class="text-[11px] text-mossMuted">Siap dikirim & disalin ke clipboard</p>
+                    </div>
+                </div>
+                <button id="close-modal-btn" type="button" class="p-1.5 rounded-xl text-mossMuted hover:bg-linen hover:text-pineText transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <pre id="report-preview-text" class="bg-linen border border-sageBorder rounded-2xl p-3.5 text-xs text-pineText font-mono whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto"></pre>
+
+            <div class="flex gap-2">
+                <button id="copy-again-btn" type="button" class="flex-1 bg-sageLight hover:bg-sageBorder/70 text-forest font-bold text-xs py-3 rounded-xl transition">
+                    📋 Salin Teks
+                </button>
+                <button id="confirm-modal-btn" type="button" class="flex-1 bg-forest hover:bg-forestDark text-ivory font-bold text-xs py-3 rounded-xl transition">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div 
+        id="toast" 
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-pineText text-ivory text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 max-w-[90vw] whitespace-nowrap"
+    >
+        <span id="toast-icon">🌿</span>
+        <span id="toast-msg">Tersimpan!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. TELEGRAM WEBAPP SDK INITIALIZATION
+        // ==========================================
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+            try {
+                tg.setHeaderColor('#F4F6F0');
+                tg.setBackgroundColor('#F4F6F0');
+            } catch (e) {
+                console.log('Telegram theme color optional:', e);
+            }
+        }
+
+        // ==========================================
+        // 2. STATE & REALISTIC PRE-LOADED DATA
+        // ==========================================
+        const STORAGE_KEY = 'targetku_nature_v1';
+
+        const CATEGORY_STYLES = {
+            'Kerja': {
+                icon: '🌲',
+                bg: 'bg-[#E5EFE8]',
+                text: 'text-[#2A5934]',
+                border: 'border-[#C7DEC9]'
+            },
+            'Belajar': {
+                icon: '📖',
+                bg: 'bg-[#EBF1F5]',
+                text: 'text-[#2E5A78]',
+                border: 'border-[#C8DAE6]'
+            },
+            'Kesehatan': {
+                icon: '🌿',
+                bg: 'bg-[#E8F3EA]',
+                text: 'text-[#3A7349]',
+                border: 'border-[#C6E2CC]'
+            },
+            'Pribadi': {
+                icon: '☀️',
+                bg: 'bg-[#FDF3E7]',
+                text: 'text-[#B36B27]',
+                border: 'border-[#F2D5B3]'
+            }
+        };
+
+        function getDefaultState() {
+            return {
+                tasks: [
+                    { id: 101, text: 'Selesaikan presentasi & laporan proyek utama', category: 'Kerja', completed: true },
+                    { id: 102, text: 'Jalan santai pagi & minum 2 liter air putih', category: 'Kesehatan', completed: true },
+                    { id: 103, text: 'Pelajari integrasi BotFather & Telegram Mini App', category: 'Belajar', completed: true },
+                    { id: 104, text: 'Catat pengeluaran harian & rapikan meja kerja', category: 'Pribadi', completed: false }
+                ],
+                // Past 6 days (Senin - Sabtu), Minggu is live today
+                weeklyPast: [
+                    { day: 'Sen', pct: 100, done: 4, total: 4 },
+                    { day: 'Sel', pct: 100, done: 5, total: 5 },
+                    { day: 'Rab', pct: 75,  done: 3, total: 4 },
+                    { day: 'Kam', pct: 100, done: 4, total: 4 },
+                    { day: 'Jum', pct: 100, done: 3, total: 3 },
+                    { day: 'Sab', pct: 100, done: 4, total: 4 }
+                ],
+                // Past 29 days of 30-day cycle (Day 30 is live today)
+                monthlyPast: [
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 3, total: 3 },
+                    { pct: 75,  done: 3, total: 4 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 5, total: 5 },
+                    { pct: 60,  done: 3, total: 5 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 3, total: 3 },
+                    { pct: 0,   done: 0, total: 4 },
+                    { pct: 75,  done: 3, total: 4 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 5, total: 5 },
+                    { pct: 50,  done: 2, total: 4 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 3, total: 3 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 80,  done: 4, total: 5 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 3, total: 3 },
+                    { pct: 67,  done: 2, total: 3 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 5, total: 5 },
+                    { pct: 75,  done: 3, total: 4 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 4, total: 4 },
+                    { pct: 100, done: 4, total: 4 }
+                ]
+            };
+        }
+
+        let appState = loadState();
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && Array.isArray(parsed.tasks)) return parsed;
+                }
+            } catch (err) {
+                console.error('Error loading localStorage:', err);
+            }
+            return getDefaultState();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.error('Error saving localStorage:', err);
+            }
+        }
+
+        // ==========================================
+        // 3. HELPER FUNCTIONS
+        // ==========================================
+        function getTodayStats() {
+            const total = appState.tasks.length;
+            const done = appState.tasks.filter(t => t.completed).length;
+            const left = total - done;
+            const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+            return { total, done, left, pct };
+        }
+
+        function getFormattedDate() {
+            const now = new Date();
+            return now.toLocaleDateString('id-ID', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        let toastTimeout;
+        function showToast(message, icon = '🌿') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2600);
+        }
+
+        function copyTextFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {
+                console.error('Copy command failed:', e);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ==========================================
+        // 4. RENDERING FUNCTIONS
+        // ==========================================
+        function renderHeader() {
+            const firstName = tg?.initDataUnsafe?.user?.first_name || 'Bro';
+            document.getElementById('user-name').textContent = firstName;
+            document.getElementById('current-date').textContent = getFormattedDate();
+
+            const { pct } = getTodayStats();
+            let streak = 0;
+            for (let i = appState.monthlyPast.length - 1; i >= 0; i--) {
+                if (appState.monthlyPast[i].pct === 100) streak++;
+                else break;
+            }
+            if (pct === 100) streak++;
+            document.getElementById('streak-badge').textContent = `${streak} Hari`;
+        }
+
+        function renderChecklist() {
+            const listEl = document.getElementById('task-list');
+            const { total, done, pct } = getTodayStats();
+
+            document.getElementById('mini-counter').textContent = `${done}/${total} Selesai`;
+            const progressBar = document.getElementById('top-progress-bar');
+            progressBar.style.width = `${pct}%`;
+
+            if (pct === 100 && total > 0) {
+                progressBar.classList.remove('bg-sageLeaf', 'bg-amberSun');
+                progressBar.classList.add('bg-forest');
+            } else if (pct > 0) {
+                progressBar.classList.remove('bg-forest', 'bg-amberSun');
+                progressBar.classList.add('bg-sageLeaf');
+            } else {
+                progressBar.classList.remove('bg-forest', 'bg-sageLeaf');
+                progressBar.classList.add('bg-amberSun');
+            }
+
+            if (total === 0) {
+                listEl.innerHTML = `
+                    <li class="text-center py-7 px-4 bg-linen/70 border border-dashed border-sageBorder rounded-2xl">
+                        <p class="text-xs font-medium text-mossMuted">Belum ada target hari ini. Yuk tanam target pertamamu di atas! 🌱</p>
+                    </li>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = appState.tasks.map(task => {
+                const style = CATEGORY_STYLES[task.category] || CATEGORY_STYLES['Pribadi'];
+                return `
+                    <li class="group flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition-all duration-200 ${
+                        task.completed 
+                        ? 'bg-sageLight/45 border-sageLeaf/35' 
+                        : 'bg-linen/75 border-sageBorder hover:border-sageLeaf/60 hover:bg-ivory'
+                    }">
+                        <button 
+                            type="button"
+                            onclick="toggleTask(${task.id})"
+                            class="flex items-center gap-3 flex-1 text-left focus:outline-none"
+                        >
+                            <!-- Custom Organic Checkbox -->
+                            <span class="w-6 h-6 rounded-xl flex items-center justify-center border-2 transition-all shrink-0 ${
+                                task.completed 
+                                ? 'bg-forest border-forest text-ivory animate-leaf-pop shadow-xs' 
+                                : 'border-sageLeaf/60 bg-ivory group-hover:border-forest'
+                            }">
+                                ${task.completed 
+                                    ? '<svg class="w-3.5 h-3.5 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' 
+                                    : ''
+                                }
+                            </span>
+
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold truncate transition-all duration-200 ${
+                                    task.completed ? 'line-through text-mossMuted/70' : 'text-pineText'
+                                }">${escapeHtml(task.text)}</p>
+                                <span class="inline-flex items-center gap-1 mt-1 text-[10px] font-bold px-2.5 py-0.5 rounded-lg border ${style.bg} ${style.text} ${style.border}">
+                                    ${style.icon} ${task.category}
+                                </span>
+                            </div>
+                        </button>
+
+                        <button 
+                            type="button"
+                            onclick="deleteTask(${task.id})"
+                            title="Hapus target"
+                            class="p-2 text-mossMuted/60 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition shrink-0"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </button>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function renderDailyReport() {
+            const { total, done, left, pct } = getTodayStats();
+
+            document.getElementById('stat-done').textContent = done;
+            document.getElementById('stat-left').textContent = left;
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('daily-ring-percent').textContent = `${pct}%`;
+
+            // Update SVG circle (Circumference = 2 * PI * 40 = 251.2)
+            const circumference = 251.2;
+            const offset = circumference - (pct / 100) * circumference;
+            const ring = document.getElementById('daily-ring-circle');
+            ring.style.strokeDashoffset = offset;
+
+            const banner = document.getElementById('daily-status-banner');
+            const bannerText = document.getElementById('daily-status-text');
+            const bannerBadge = document.getElementById('daily-status-badge');
+
+            if (total > 0 && pct === 100) {
+                ring.classList.remove('text-amberSun', 'text-sageLeaf');
+                ring.classList.add('text-forest');
+
+                banner.className = 'p-3.5 rounded-2xl border text-xs font-bold flex items-center justify-between transition-all bg-forest text-ivory border-forest shadow-nature-sm';
+                bannerText.textContent = '🌿 TARGET HARI INI TERCAPAI SEMUA!';
+                bannerBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-ivory text-forest shrink-0';
+                bannerBadge.textContent = '100% SELESAI';
+            } else {
+                ring.classList.remove('text-forest');
+                ring.classList.add(pct > 0 ? 'text-sageLeaf' : 'text-amberSun');
+
+                banner.className = 'p-3.5 rounded-2xl border text-xs font-bold flex items-center justify-between transition-all bg-amberLight border-amberSun/35 text-pineText';
+                bannerText.textContent = total === 0 
+                    ? '🌱 Tambahkan target untuk mulai melacak' 
+                    : `☀️ Semangat! Tersisa ${left} target lagi hari ini`;
+                bannerBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-amberSun text-ivory shrink-0';
+                bannerBadge.textContent = `${pct}%`;
+            }
+        }
+
+        function renderWeeklyReport() {
+            const { total, done, pct: todayPct } = getTodayStats();
+            const fullWeek = [
+                ...appState.weeklyPast,
+                { day: 'Min', pct: todayPct, done, total, isToday: true }
+            ];
+
+            const avgPct = Math.round(fullWeek.reduce((acc, d) => acc + d.pct, 0) / fullWeek.length);
+            const perfectDays = fullWeek.filter(d => d.pct === 100).length;
+            const totalTasksDone = fullWeek.reduce((acc, d) => acc + d.done, 0);
+
+            document.getElementById('weekly-avg').textContent = `${avgPct}%`;
+            document.getElementById('weekly-perfect').textContent = `${perfectDays}/7`;
+            document.getElementById('weekly-tasks-done').textContent = totalTasksDone;
+
+            const evalIcon = document.getElementById('weekly-eval-icon');
+            const evalText = document.getElementById('weekly-eval-text');
+            if (perfectDays >= 6) {
+                evalIcon.textContent = '🌳';
+                evalText.textContent = `Luar biasa! ${perfectDays} dari 7 hari minggu ini tercapai 100%.`;
+            } else if (avgPct >= 75) {
+                evalIcon.textContent = '🌿';
+                evalText.textContent = `Pertumbuhan stabil (${avgPct}%). Sedikit lagi menuju minggu sempurna!`;
+            } else {
+                evalIcon.textContent = '🌱';
+                evalText.textContent = `Terus rawat konsistensimu! Selesaikan target hari ini untuk menaikkan rata-rata.`;
+            }
+
+            const chartEl = document.getElementById('weekly-chart');
+            chartEl.innerHTML = fullWeek.map(item => {
+                const is100 = item.pct === 100;
+                const barColor = is100 ? 'bg-forest' : (item.pct > 0 ? 'bg-amberSun' : 'bg-stoneSoft');
+                const visualHeight = Math.max(item.pct, 10);
+
+                return `
+                    <div class="flex flex-col items-center h-full justify-end">
+                        <span class="text-[10px] font-extrabold mb-1 ${is100 ? 'text-forest' : 'text-mossMuted'}">
+                            ${item.pct}%
+                        </span>
+                        <div class="w-full bg-stoneSoft/70 rounded-xl h-24 flex items-end p-0.5 overflow-hidden border ${item.isToday ? 'border-forest ring-2 ring-forest/15' : 'border-sageBorder/60'}">
+                            <div 
+                                class="w-full rounded-lg transition-all duration-500 ${barColor}" 
+                                style="height: ${visualHeight}%"
+                            ></div>
+                        </div>
+                        <span class="text-[11px] mt-1.5 font-bold ${item.isToday ? 'text-forest' : 'text-mossMuted'}">
+                            ${item.day}${item.isToday ? '•' : ''}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderMonthlyReport() {
+            const { total, done, pct: todayPct } = getTodayStats();
+            const fullMonth = [
+                ...appState.monthlyPast,
+                { pct: todayPct, done, total, isToday: true }
+            ];
+
+            const avgMonth = Math.round(fullMonth.reduce((acc, d) => acc + d.pct, 0) / fullMonth.length);
+            const perfectDays = fullMonth.filter(d => d.pct === 100).length;
+
+            document.getElementById('monthly-avg').textContent = `${avgMonth}%`;
+            document.getElementById('monthly-perfect').textContent = `${perfectDays} Hari`;
+
+            const heatmapEl = document.getElementById('monthly-heatmap');
+            heatmapEl.innerHTML = fullMonth.map((dayData, idx) => {
+                const dayNum = idx + 1;
+                let cellClasses = 'bg-stoneSoft text-mossMuted border-sageBorder';
+                if (dayData.pct === 100) {
+                    cellClasses = 'bg-forest text-ivory font-extrabold border-forest';
+                } else if (dayData.pct > 0) {
+                    cellClasses = 'bg-amberSun text-ivory font-bold border-amberSun';
+                }
+
+                return `
+                    <button
+                        type="button"
+                        onclick="inspectMonthlyDay(${dayNum}, ${dayData.pct}, ${dayData.done}, ${dayData.total}, ${Boolean(dayData.isToday)})"
+                        class="aspect-square rounded-xl border text-xs flex items-center justify-center transition transform active:scale-90 hover:opacity-90 ${cellClasses} ${dayData.isToday ? 'ring-2 ring-forest ring-offset-2 ring-offset-linen' : ''}"
+                    >
+                        ${dayNum}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderChecklist();
+            renderDailyReport();
+            renderWeeklyReport();
+            renderMonthlyReport();
+        }
+
+        // ==========================================
+        // 5. EVENT HANDLERS & INTERACTIONS
+        // ==========================================
+        window.toggleTask = function(id) {
+            const target = appState.tasks.find(t => t.id === id);
+            if (!target) return;
+            target.completed = !target.completed;
+            saveState();
+            renderAll();
+
+            if (tg?.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred(target.completed ? 'medium' : 'light');
+            }
+        };
+
+        window.deleteTask = function(id) {
+            appState.tasks = appState.tasks.filter(t => t.id !== id);
+            saveState();
+            renderAll();
+            showToast('Target dihapus', '🍂');
+        };
+
+        window.inspectMonthlyDay = function(dayNum, pct, done, total, isToday) {
+            const detailBox = document.getElementById('heatmap-detail');
+            const title = isToday ? `Hari ke-${dayNum} (Hari Ini)` : `Hari ke-${dayNum}`;
+            let badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-stoneSoft text-mossMuted">0% • Belum Tercapai</span>`;
+            if (pct === 100) {
+                badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-sageLight text-forest">🌿 100% • Tercapai Semua</span>`;
+            } else if (pct > 0) {
+                badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amberLight text-amberSun">☀️ ${pct}% • Sebagian</span>`;
+            }
+
+            detailBox.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-pineText">📅 ${title}</span>
+                    ${badgeHtml}
+                </div>
+                <p class="text-[11px] text-mossMuted mt-1.5">
+                    Ringkasan: <strong class="text-pineText">${done} dari ${total} target</strong> berhasil diselesaikan pada hari ini.
+                </p>
+            `;
+        };
+
+        // Add New Task Form
+        document.getElementById('add-task-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = document.getElementById('task-input');
+            const category = document.getElementById('task-category').value;
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            appState.tasks.unshift({
+                id: Date.now(),
+                text,
+                category,
+                completed: false
+            });
+
+            input.value = '';
+            saveState();
+            renderAll();
+            showToast('Target baru ditambahkan!', '🌱');
+        });
+
+        // Interactive Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.getAttribute('data-tab');
+
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('bg-forest', 'text-ivory', 'font-bold', 'shadow-sm');
+                    b.classList.add('text-mossMuted', 'font-semibold');
+                });
+                btn.classList.remove('text-mossMuted', 'font-semibold');
+                btn.classList.add('bg-forest', 'text-ivory', 'font-bold', 'shadow-sm');
+
+                document.querySelectorAll('.tab-content').forEach(panel => {
+                    panel.classList.add('hidden');
+                });
+                const activePanel = document.getElementById(`tab-${tabName}`);
+                activePanel.classList.remove('hidden');
+            });
+        });
+
+        // Build Daily Summary Text
+        function generateDailySummaryText() {
+            const { total, done, left, pct } = getTodayStats();
+            const userName = tg?.initDataUnsafe?.user?.first_name || 'Bro';
+            const dateStr = getFormattedDate();
+
+            const taskLines = appState.tasks.map(t =>
+                `${t.completed ? '✅' : '⬜'} [${t.category}] ${t.text}`
+            ).join('\n');
+
+            return `🌿 LAPORAN TARGET HARIAN (${userName})
+📅 ${dateStr}
+────────────────────
+📊 Pencapaian: ${pct}% (${done}/${total} Target)
+📌 Status: ${pct === 100 && total > 0 ? 'TERCAPAI SEMUA! 🎉' : `Sisa ${left} target lagi`}
+
+Daftar Target:
+${taskLines || '- Belum ada target'}
+────────────────────
+TargetKu • Nature Edition`;
+        }
+
+        // Send Report to Telegram Bot (with clean browser fallback preview modal)
+        const modal = document.getElementById('report-modal');
+        const previewTextEl = document.getElementById('report-preview-text');
+
+        document.getElementById('send-telegram-btn').addEventListener('click', () => {
+            const { total, done, pct } = getTodayStats();
+            const summaryText = generateDailySummaryText();
+
+            // Copy to clipboard automatically
+            copyTextFallback(summaryText);
+
+            // If opened inside Telegram via WebApp button, send payload to Bot
+            if (tg && typeof tg.sendData === 'function' && tg.initData) {
+                try {
+                    tg.sendData(JSON.stringify({
+                        action: 'daily_report',
+                        date: getFormattedDate(),
+                        percentage: pct,
+                        completed: done,
+                        total: total,
+                        tasks: appState.tasks
+                    }));
+                    showToast('Laporan terkirim ke Bot Telegram!', '📨');
+                    return;
+                } catch (err) {
+                    console.log('tg.sendData fallback to modal:', err);
+                }
+            }
+
+            // Fallback preview modal when tested in regular browser or inline web_app
+            previewTextEl.textContent = summaryText;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            showToast('Laporan disalin ke clipboard!', '📋');
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('confirm-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('copy-again-btn').addEventListener('click', () => {
+            copyTextFallback(previewTextEl.textContent);
+            showToast('Teks laporan disalin ulang!', '✅');
+        });
+
+        // Reset Sample Data
+        document.getElementById('reset-demo-btn').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_KEY);
+            appState = getDefaultState();
+            saveState();
+            renderAll();
+            showToast('Data contoh dikembalikan!', '🍃');
+        });
+
+        // Escape HTML helper
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[m]));
+        }
+
+        // Initial Render
+        renderAll();
+    </script>
+</body>
+</html>
