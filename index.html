@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>List Harianku — Akatsuki Edition</title>
+  <title>List Harianku — Itachi Akatsuki Edition</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg-main: #0c0a0e;
       --bg-card: #16131a;
-      --bg-elevated: #211c27;
-      --border: #31283a;
+      --bg-elevated: #221d29;
+      --border: #33293d;
       --crimson: #e11d48;
       --crimson-dark: #9f1239;
       --crimson-glow: rgba(225, 29, 72, 0.35);
       --gold: #f59e0b;
-      --emerald: #10b981;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
@@ -32,16 +31,16 @@
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 32px;
       overflow-x: hidden;
     }
 
-    /* Header & Chibi Itachi Hero */
+    /* HERO CHIBI ITACHI */
     .hero {
       position: relative;
-      background: radial-gradient(circle at 50% 20%, #3b0d19 0%, #141019 65%, #0c0a0e 100%);
+      background: radial-gradient(circle at 50% 25%, #3d0d1a 0%, #15101b 65%, #0c0a0e 100%);
       border-bottom: 1px solid var(--border);
-      padding: 16px 16px 18px;
+      padding: 14px 16px 16px;
       text-align: center;
       overflow: hidden;
     }
@@ -50,7 +49,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       position: relative;
       z-index: 2;
     }
@@ -59,14 +58,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(225, 29, 72, 0.16);
+      background: rgba(225, 29, 72, 0.18);
       border: 1px solid rgba(225, 29, 72, 0.45);
       color: #fda4af;
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: 0.5px;
     }
 
     .rank-pill {
@@ -81,8 +79,8 @@
 
     .itachi-stage {
       position: relative;
-      width: 190px;
-      height: 155px;
+      width: 180px;
+      height: 145px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -91,8 +89,8 @@
 
     .aura-ring {
       position: absolute;
-      width: 138px;
-      height: 138px;
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
       background: radial-gradient(circle, var(--crimson-glow) 0%, transparent 70%);
       opacity: 0.4;
@@ -100,14 +98,14 @@
     }
 
     .hero.active-sharingan .aura-ring {
-      opacity: 0.85;
-      transform: scale(1.12);
+      opacity: 0.9;
+      transform: scale(1.15);
     }
 
     .hero.complete-mode .aura-ring {
       opacity: 1;
-      transform: scale(1.25);
-      background: radial-gradient(circle, rgba(225, 29, 72, 0.6) 0%, rgba(245, 158, 11, 0.2) 55%, transparent 75%);
+      transform: scale(1.28);
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.65) 0%, rgba(245, 158, 11, 0.25) 55%, transparent 75%);
     }
 
     @keyframes floatChibi {
@@ -115,39 +113,27 @@
       50% { transform: translateY(-4px); }
     }
 
-    @keyframes spinEye {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
     .itachi-svg {
-      width: 175px;
-      height: 150px;
+      width: 168px;
+      height: 142px;
       position: relative;
       z-index: 2;
       animation: floatChibi 3.2s ease-in-out infinite;
     }
 
-    .spin-group {
-      transform-origin: center;
-      animation: spinEye 8s linear infinite;
-    }
-
     .hero-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       margin-top: 2px;
-      letter-spacing: 0.3px;
     }
 
     .hero-status {
       font-size: 12px;
       color: #fda4af;
-      margin-top: 4px;
-      min-height: 18px;
+      margin-top: 3px;
     }
 
-    /* Flying Crows Animation (100%) */
+    /* Burung Gagak Animasi 100% */
     .crow-layer {
       position: absolute;
       inset: 0;
@@ -162,32 +148,70 @@
     }
 
     @keyframes flyCrow {
-      0% { transform: translate(-20px, 90px) scale(0.7) rotate(-10deg); opacity: 0; }
-      20% { opacity: 0.9; }
-      80% { opacity: 0.9; }
-      100% { transform: translate(340px, -40px) scale(1.1) rotate(12deg); opacity: 0; }
+      0% { transform: translate(-20px, 85px) scale(0.75) rotate(-10deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      80% { opacity: 0.95; }
+      100% { transform: translate(340px, -35px) scale(1.1) rotate(12deg); opacity: 0; }
     }
 
     .crow {
       position: absolute;
       font-size: 18px;
-      animation: flyCrow 4s linear infinite;
+      animation: flyCrow 3.8s linear infinite;
     }
 
-    /* Container */
+    /* CONTAINER */
     .container {
       max-width: 480px;
       margin: 0 auto;
       padding: 14px 16px;
     }
 
-    /* Quick Progress Bar */
+    /* MAIN TOP TABS (Misi Harian & Dashboard Laporan) */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .main-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .main-tab-btn.active {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      box-shadow: 0 3px 12px var(--crimson-glow);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* PROGRESS BAR */
     .chakra-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
 
     .chakra-header {
@@ -220,11 +244,11 @@
       transition: width 0.35s ease;
     }
 
-    /* Form Add Task */
+    /* FORM TAMBAH TUGAS */
     .add-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 12px;
       margin-bottom: 14px;
       display: flex;
@@ -249,6 +273,7 @@
 
     input[type="text"] {
       flex: 1;
+      min-width: 0;
     }
 
     input[type="text"]:focus, select:focus {
@@ -264,19 +289,20 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-add:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
-    /* Task List */
+    /* DAFTAR TUGAS */
     .section-label {
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
@@ -288,6 +314,16 @@
       gap: 9px;
     }
 
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
     .task-item {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -296,7 +332,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: all 0.2s ease;
     }
 
     .task-item.done {
@@ -315,25 +350,25 @@
       cursor: pointer;
       flex-shrink: 0;
       font-size: 13px;
-      transition: all 0.2s ease;
     }
 
     .task-item.done .check-circle {
       background: var(--crimson);
       border-color: var(--crimson);
       color: #fff;
-      box-shadow: 0 0 10px var(--crimson-glow);
     }
 
     .task-info {
       flex: 1;
       cursor: pointer;
+      min-width: 0;
     }
 
     .task-title {
       font-size: 14px;
       font-weight: 600;
       line-height: 1.35;
+      word-break: break-word;
     }
 
     .task-item.done .task-title {
@@ -365,15 +400,7 @@
       color: var(--crimson);
     }
 
-    /* Reports View */
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
-
+    /* DASHBOARD LAPORAN */
     .sub-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -397,8 +424,9 @@
     }
 
     .sub-tab.active {
-      background: var(--crimson);
-      color: #fff;
+      background: var(--bg-elevated);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.45);
     }
 
     .report-panel {
@@ -413,7 +441,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .stat-box {
@@ -437,7 +465,7 @@
     }
 
     .banner-complete {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(245, 158, 11, 0.16));
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.24), rgba(245, 158, 11, 0.18));
       border: 1px solid var(--crimson);
       border-radius: 14px;
       padding: 12px;
@@ -445,23 +473,46 @@
       font-size: 13px;
       font-weight: 700;
       color: #fecdd3;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .btn-send {
-      width: 100%;
+    .report-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      font-family: monospace;
+      line-height: 1.45;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-action {
       background: linear-gradient(135deg, #e11d48, #881337);
       color: #fff;
       border: none;
       border-radius: 12px;
-      padding: 13px;
-      font-size: 14px;
+      padding: 12px 10px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 16px var(--crimson-glow);
     }
 
-    /* Weekly Chart */
+    .btn-action.secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+    }
+
+    /* GRAFIK MINGGUAN */
     .bar-chart {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -470,7 +521,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      height: 180px;
+      height: 175px;
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -518,7 +569,7 @@
       color: var(--crimson);
     }
 
-    /* Monthly Heatmap */
+    /* KALENDER BULANAN */
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -570,128 +621,79 @@
       text-align: center;
     }
 
-    /* Bottom Nav */
-    .bottom-nav {
+    /* TOAST NOTIFIKASI */
+    .toast {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(22, 19, 26, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 0 12px;
-      z-index: 50;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--crimson);
-    }
-
-    .nav-icon {
-      font-size: 18px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: var(--bg-card);
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e1b24;
       border: 1px solid var(--crimson);
-      border-radius: 16px;
-      padding: 18px;
-      max-width: 380px;
-      width: 100%;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+      pointer-events: none;
+      white-space: nowrap;
     }
 
-    .modal-pre {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 12px;
-      white-space: pre-wrap;
-      color: #e2e8f0;
-      margin: 12px 0;
-      font-family: monospace;
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
 
-  <!-- HERO CHIBI ITACHI -->
+  <!-- HERO CHIBI ITACHI UCHIHA -->
   <header class="hero" id="heroSection">
     <div class="crow-layer">
-      <span class="crow" style="top: 20%; left: -10%; animation-delay: 0s;">🐦‍⬛</span>
-      <span class="crow" style="top: 55%; left: -15%; animation-delay: 1.3s;">🐦‍⬛</span>
-      <span class="crow" style="top: 35%; left: -5%; animation-delay: 2.5s;">🐦‍⬛</span>
+      <span class="crow" style="top: 18%; left: -10%; animation-delay: 0s;">🐦‍⬛</span>
+      <span class="crow" style="top: 52%; left: -15%; animation-delay: 1.2s;">🐦‍⬛</span>
+      <span class="crow" style="top: 32%; left: -5%; animation-delay: 2.4s;">🐦‍⬛</span>
     </div>
 
     <div class="top-bar">
       <span class="brand-badge">☁️ AKATSUKI TRACKER</span>
-      <span class="rank-pill" id="ninjaRank">Genin</span>
+      <span class="rank-pill" id="ninjaRank">🌱 Genin</span>
     </div>
 
     <div class="itachi-stage">
       <div class="aura-ring"></div>
-      <!-- Custom Chibi Itachi Uchiha SVG -->
       <svg class="itachi-svg" viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg">
-        <!-- Back Ponytail -->
+        <!-- Ponytail -->
         <path d="M98 115 Q110 148 122 115 Z" fill="#141318" />
         <rect x="104" y="114" width="12" height="5" rx="2" fill="#e2e8f0" />
 
-        <!-- Akatsuki Cloak Body -->
+        <!-- Jubah Akatsuki -->
         <path d="M46 185 C50 132, 72 116, 110 116 C148 116, 170 132, 174 185 Z" fill="#15141a" stroke="#2d2936" stroke-width="2"/>
-        <!-- Red Cloud Left -->
+        <!-- Awan Merah Kiri -->
         <path d="M64 156 C60 156, 58 151, 62 149 C63 145, 70 145, 72 149 C76 149, 77 155, 73 156 Z" fill="#e11d48" stroke="#f8fafc" stroke-width="1.2"/>
-        <!-- Red Cloud Right -->
+        <!-- Awan Merah Kanan -->
         <path d="M143 166 C139 166, 137 161, 141 159 C142 155, 149 155, 151 159 C155 159, 156 165, 152 166 Z" fill="#e11d48" stroke="#f8fafc" stroke-width="1.2"/>
 
-        <!-- High Collar -->
+        <!-- Kerah Tinggi -->
         <path d="M68 110 L76 138 L144 138 L152 110 L136 105 L84 105 Z" fill="#1b1922" stroke="#e11d48" stroke-width="2"/>
 
-        <!-- Iconic Hand Tucked in Cloak -->
+        <!-- Tangan Khas di Kerah Jubah -->
         <ellipse cx="107" cy="144" rx="13" ry="8" fill="#f5d0be" stroke="#c89d8b" stroke-width="1.5"/>
         <path d="M98 142 L114 142 M99 146 L113 146" stroke="#c89d8b" stroke-width="1.2" stroke-linecap="round"/>
 
-        <!-- Chibi Head -->
+        <!-- Kepala Chibi -->
         <path d="M66 66 C66 34, 154 34, 154 66 C154 98, 136 114, 110 114 C84 114, 66 98, 66 66 Z" fill="#f5d0be"/>
 
-        <!-- Signature Itachi Stress Lines -->
+        <!-- Garis Wajah Khas Itachi -->
         <path d="M84 85 Q82 92 79 97" stroke="#9f6b5c" stroke-width="2" fill="none" stroke-linecap="round"/>
         <path d="M136 85 Q138 92 141 97" stroke="#9f6b5c" stroke-width="2" fill="none" stroke-linecap="round"/>
 
-        <!-- Calm Mouth -->
+        <!-- Mulut Tenang -->
         <path d="M103 101 Q110 103 117 101" stroke="#8c584c" stroke-width="2" fill="none" stroke-linecap="round"/>
 
-        <!-- EYES GROUP 1: NORMAL (0%) -->
+        <!-- MATA 1: NORMAL (0%) -->
         <g id="eyesNormal">
           <ellipse cx="88" cy="78" rx="9" ry="7" fill="#18181b"/>
           <circle cx="85" cy="75" r="2.2" fill="#ffffff"/>
@@ -699,16 +701,15 @@
           <circle cx="129" cy="75" r="2.2" fill="#ffffff"/>
         </g>
 
-        <!-- EYES GROUP 2: SHARINGAN (1% - 99%) -->
+        <!-- MATA 2: SHARINGAN (1% - 99%) -->
         <g id="eyesSharingan" style="display:none;">
-          <!-- Left Eye -->
           <circle cx="88" cy="78" r="9.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
           <circle cx="88" cy="78" r="5" fill="none" stroke="#18181b" stroke-width="1"/>
           <circle cx="88" cy="78" r="2.2" fill="#18181b"/>
           <circle cx="88" cy="73" r="1.4" fill="#18181b"/>
           <circle cx="83.5" cy="80.5" r="1.4" fill="#18181b"/>
           <circle cx="92.5" cy="80.5" r="1.4" fill="#18181b"/>
-          <!-- Right Eye -->
+
           <circle cx="132" cy="78" r="9.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
           <circle cx="132" cy="78" r="5" fill="none" stroke="#18181b" stroke-width="1"/>
           <circle cx="132" cy="78" r="2.2" fill="#18181b"/>
@@ -717,16 +718,14 @@
           <circle cx="136.5" cy="80.5" r="1.4" fill="#18181b"/>
         </g>
 
-        <!-- EYES GROUP 3: MANGEKYOU SHARINGAN (100%) -->
+        <!-- MATA 3: MANGEKYOU SHARINGAN (100%) -->
         <g id="eyesMangekyou" style="display:none;">
-          <!-- Left Mangekyou -->
           <circle cx="88" cy="78" r="10" fill="#dc2626" stroke="#450a0a" stroke-width="1.5"/>
           <path d="M88 69 C92 74, 92 78, 88 78 C84 78, 84 74, 88 69 Z" fill="#09090b"/>
           <path d="M80 83 C84 79, 88 78, 88 78 C88 82, 84 85, 80 83 Z" fill="#09090b"/>
           <path d="M96 83 C92 85, 88 82, 88 78 C92 78, 94 80, 96 83 Z" fill="#09090b"/>
           <circle cx="88" cy="78" r="2" fill="#ef4444"/>
 
-          <!-- Right Mangekyou -->
           <circle cx="132" cy="78" r="10" fill="#dc2626" stroke="#450a0a" stroke-width="1.5"/>
           <path d="M132 69 C136 74, 136 78, 132 78 C128 78, 128 74, 132 69 Z" fill="#09090b"/>
           <path d="M124 83 C128 79, 132 78, 132 78 C132 82, 128 85, 124 83 Z" fill="#09090b"/>
@@ -734,18 +733,17 @@
           <circle cx="132" cy="78" r="2" fill="#ef4444"/>
         </g>
 
-        <!-- Eyebrows -->
+        <!-- Alis -->
         <path d="M78 68 L96 70" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M142 68 L124 70" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
 
-        <!-- Forehead Protector (Hitai-ate) -->
+        <!-- Ikat Kepala Konoha Coret -->
         <path d="M63 52 Q110 44 157 52 L155 64 Q110 56 65 64 Z" fill="#1e2029"/>
         <rect x="86" y="48" width="48" height="14" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
-        <!-- Slashed Konoha Mark -->
         <path d="M106 55 C106 52, 113 52, 113 55 C113 58, 108 58, 108 55" stroke="#334155" stroke-width="1.4" fill="none"/>
         <line x1="92" y1="55" x2="128" y2="55" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- Hair & Iconic Side Bangs -->
+        <!-- Rambut & Poni Samping -->
         <path d="M62 62 C58 26, 162 26, 158 62 C152 42, 68 42, 62 62 Z" fill="#141318"/>
         <path d="M66 56 C62 78, 66 96, 74 108 C72 88, 72 72, 76 58 Z" fill="#141318"/>
         <path d="M154 56 C158 78, 154 96, 146 108 C148 88, 148 72, 144 58 Z" fill="#141318"/>
@@ -757,7 +755,13 @@
   </header>
 
   <main class="container">
-    <!-- VIEW 1: MISI HARI INI -->
+    <!-- TAB UTAMA DI ATAS (LANGSUNG TERLIHAT) -->
+    <div class="main-tabs">
+      <button type="button" class="main-tab-btn active" id="tabBtnTasks">🎯 Misi Harian</button>
+      <button type="button" class="main-tab-btn" id="tabBtnReports">📊 Dashboard Laporan</button>
+    </div>
+
+    <!-- HALAMAN 1: MISI HARIAN -->
     <section class="view active" id="viewTasks">
       <div class="chakra-card">
         <div class="chakra-header">
@@ -771,8 +775,8 @@
 
       <div class="add-box">
         <div class="add-row">
-          <input type="text" id="taskInput" placeholder="Tulis target/misi baru..." />
-          <button class="btn-add" onclick="addTask()">+ Misi</button>
+          <input type="text" id="taskInput" placeholder="Ketik target/misi baru di sini..." />
+          <button type="button" class="btn-add" id="btnAddTask">+ Misi</button>
         </div>
         <select id="catInput">
           <option value="S-Rank • Utama">🔥 S-Rank • Target Utama</option>
@@ -790,15 +794,15 @@
       <div class="task-list" id="taskList"></div>
     </section>
 
-    <!-- VIEW 2: LAPORAN DASHBOARD -->
+    <!-- HALAMAN 2: DASHBOARD LAPORAN -->
     <section class="view" id="viewReports">
       <div class="sub-tabs">
-        <button class="sub-tab active" onclick="switchReport('daily', this)">Harian</button>
-        <button class="sub-tab" onclick="switchReport('weekly', this)">Mingguan</button>
-        <button class="sub-tab" onclick="switchReport('monthly', this)">Bulanan</button>
+        <button type="button" class="sub-tab active" data-panel="panelDaily">Harian</button>
+        <button type="button" class="sub-tab" data-panel="panelWeekly">Mingguan</button>
+        <button type="button" class="sub-tab" data-panel="panelMonthly">Bulanan</button>
       </div>
 
-      <!-- Daily Panel -->
+      <!-- Laporan Harian -->
       <div class="report-panel active" id="panelDaily">
         <div class="banner-complete" id="dailyBanner" style="display:none;">
           🐦‍⬛ MANGEKYOU AKTIF! Semua target hari ini tercapai 100%!
@@ -815,12 +819,15 @@
           </div>
         </div>
 
-        <button class="btn-send" onclick="sendReportToBot()">
-          📩 Kirim Laporan ke Bot Telegram
-        </button>
+        <div class="report-preview" id="dailyReportText"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-action secondary" id="btnCopyReport">📋 Salin Laporan</button>
+          <button type="button" class="btn-action" id="btnShareReport">📩 Kirim ke Chat</button>
+        </div>
       </div>
 
-      <!-- Weekly Panel -->
+      <!-- Laporan Mingguan -->
       <div class="report-panel" id="panelWeekly">
         <div class="bar-chart" id="weeklyChart"></div>
         <div class="stat-grid">
@@ -835,7 +842,7 @@
         </div>
       </div>
 
-      <!-- Monthly Panel -->
+      <!-- Laporan Bulanan -->
       <div class="report-panel" id="panelMonthly">
         <div class="cal-grid" id="monthlyCal"></div>
         <div class="cal-detail" id="calDetail">
@@ -845,293 +852,371 @@
     </section>
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchMainTab('tasks', this)">
-      <span class="nav-icon">🎯</span>
-      <span>Misi Harian</span>
-    </button>
-    <button class="nav-btn" onclick="switchMainTab('reports', this)">
-      <span class="nav-icon">📊</span>
-      <span>Laporan</span>
-    </button>
-  </nav>
-
-  <!-- MODAL PREVIEW LAPORAN -->
-  <div class="modal-backdrop" id="reportModal">
-    <div class="modal-card">
-      <div style="font-weight:800; font-size:15px;">📜 Rekap Laporan Misi</div>
-      <div class="modal-pre" id="modalReportText"></div>
-      <button class="btn-send" onclick="closeModal()">Tutup</button>
-    </div>
-  </div>
+  <div class="toast" id="toastBox"></div>
 
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor('#141019');
-      if (tg.setBackgroundColor) tg.setBackgroundColor('#0c0a0e');
-      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user && user.first_name) {
-        document.getElementById('greetingTitle').textContent = `Misi ${user.first_name}`;
-      }
-    }
-
-    function getTodayKey() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    const TODAY = getTodayKey();
-    const STORAGE_KEY = 'akatsuki_tracker_v1';
-
-    let store = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    if (!store.history) store.history = {};
-    if (!store.tasksByDate) store.tasksByDate = {};
-
-    if (!store.tasksByDate[TODAY]) {
-      store.tasksByDate[TODAY] = [
-        { id: 1, title: 'Selesaikan pekerjaan prioritas utama', cat: 'S-Rank • Utama', done: false },
-        { id: 2, title: 'Belajar / upgrade skill 30 menit', cat: 'B-Rank • Belajar', done: false },
-        { id: 3, title: 'Olahraga ringan & minum cukup air', cat: 'C-Rank • Latihan', done: false }
-      ];
-    }
-
-    function saveData() {
-      const tasks = store.tasksByDate[TODAY] || [];
-      const total = tasks.length;
-      const done = tasks.filter(t => t.done).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-      store.history[TODAY] = { done, total, pct };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    }
-
-    function updateItachiState(pct, doneCount) {
-      const hero = document.getElementById('heroSection');
-      const eNormal = document.getElementById('eyesNormal');
-      const eSharingan = document.getElementById('eyesSharingan');
-      const eMangekyou = document.getElementById('eyesMangekyou');
-      const status = document.getElementById('heroStatus');
-      const rankPill = document.getElementById('ninjaRank');
-
-      hero.classList.remove('active-sharingan', 'complete-mode');
-      eNormal.style.display = 'none';
-      eSharingan.style.display = 'none';
-      eMangekyou.style.display = 'none';
-
-      if (pct === 100) {
-        hero.classList.add('complete-mode');
-        eMangekyou.style.display = 'block';
-        status.textContent = '🐦‍⬛ Mangekyou Sharingan! Semua misi tuntas!';
-      } else if (pct > 0) {
-        hero.classList.add('active-sharingan');
-        eSharingan.style.display = 'block';
-        status.textContent = '👁️ Sharingan Aktif — Teruskan fokusmu!';
-      } else {
-        eNormal.style.display = 'block';
-        status.textContent = 'Mode Tenang — Mulai selesaikan misimu';
-      }
-
-      if (pct === 100 && doneCount > 0) rankPill.textContent = '👑 S-Rank Akatsuki';
-      else if (pct >= 70) rankPill.textContent = '⚔️ Kapten ANBU';
-      else if (pct >= 40) rankPill.textContent = '🔥 Jonin';
-      else if (pct > 0) rankPill.textContent = '🍃 Chunin';
-      else rankPill.textContent = '🌱 Genin';
-    }
-
-    function renderTasks() {
-      const tasks = store.tasksByDate[TODAY] || [];
-      const list = document.getElementById('taskList');
-      list.innerHTML = '';
-
-      tasks.forEach(t => {
-        const div = document.createElement('div');
-        div.className = 'task-item' + (t.done ? ' done' : '');
-        div.innerHTML = `
-          <div class="check-circle" onclick="toggleTask(${t.id})">${t.done ? '✓' : ''}</div>
-          <div class="task-info" onclick="toggleTask(${t.id})">
-            <div class="task-title">${escapeHtml(t.title)}</div>
-            <span class="task-tag">${escapeHtml(t.cat)}</span>
-          </div>
-          <button class="btn-del" onclick="deleteTask(${t.id})">✕</button>
-        `;
-        list.appendChild(div);
-      });
-
-      const total = tasks.length;
-      const done = tasks.filter(t => t.done).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
-      document.getElementById('pctText').textContent = `${pct}%`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('countLabel').textContent = `${done}/${total} Selesai`;
-      document.getElementById('statPct').textContent = `${pct}%`;
-      document.getElementById('statRatio').textContent = `${done} / ${total}`;
-      document.getElementById('dailyBanner').style.display = (pct === 100 && total > 0) ? 'block' : 'none';
-
-      updateItachiState(pct, done);
-      saveData();
-      renderWeekly();
-      renderMonthly();
-    }
-
-    function addTask() {
-      const input = document.getElementById('taskInput');
-      const cat = document.getElementById('catInput').value;
-      const title = input.value.trim();
-      if (!title) return;
-
-      store.tasksByDate[TODAY].push({
-        id: Date.now(),
-        title,
-        cat,
-        done: false
-      });
-      input.value = '';
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-      renderTasks();
-    }
-
-    function toggleTask(id) {
-      const tasks = store.tasksByDate[TODAY];
-      const item = tasks.find(t => t.id === id);
-      if (item) {
-        item.done = !item.done;
-        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-        renderTasks();
-      }
-    }
-
-    function deleteTask(id) {
-      store.tasksByDate[TODAY] = store.tasksByDate[TODAY].filter(t => t.id !== id);
-      renderTasks();
-    }
-
-    function renderWeekly() {
-      const chart = document.getElementById('weeklyChart');
-      chart.innerHTML = '';
-      const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-      const now = new Date();
-      const currentDay = now.getDay();
-      const mondayOffset = currentDay === 0 ? -6 : 1 - currentDay;
-
-      let sumPct = 0;
-      let perfectDays = 0;
-
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(now);
-        d.setDate(now.getDate() + mondayOffset + i);
-        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        const rec = store.history[key] || { pct: 0, total: 0 };
-        const pct = rec.pct || 0;
-
-        sumPct += pct;
-        if (pct === 100 && rec.total > 0) perfectDays++;
-
-        const col = document.createElement('div');
-        col.className = 'bar-col';
-        const stickClass = pct === 100 ? 'full' : (pct > 0 ? 'mid' : '');
-        const isToday = key === TODAY;
-
-        col.innerHTML = `
-          <span class="bar-val">${pct}%</span>
-          <div class="bar-stick ${stickClass}" style="height: ${Math.max(pct, 6)}%"></div>
-          <span class="bar-day ${isToday ? 'today' : ''}">${dayNames[d.getDay()]}</span>
-        `;
-        chart.appendChild(col);
-      }
-
-      document.getElementById('weekAvg').textContent = `${Math.round(sumPct / 7)}%`;
-      document.getElementById('weekPerfect').textContent = `${perfectDays} Hari`;
-    }
-
-    function renderMonthly() {
-      const cal = document.getElementById('monthlyCal');
-      cal.innerHTML = '';
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const rec = store.history[key];
-        const cell = document.createElement('div');
-        cell.className = 'cal-cell';
-        if (key === TODAY) cell.classList.add('today');
-        if (rec && rec.total > 0) {
-          if (rec.pct === 100) cell.classList.add('full');
-          else if (rec.pct > 0) cell.classList.add('partial');
-        }
-        cell.textContent = day;
-        cell.onclick = () => {
-          const detail = document.getElementById('calDetail');
-          if (!rec || rec.total === 0) {
-            detail.textContent = `Tanggal ${day}/${month + 1}/${year}: Belum ada catatan misi.`;
-          } else {
-            detail.textContent = `Tanggal ${day}/${month + 1}/${year}: ${rec.done}/${rec.total} misi selesai (${rec.pct}%).`;
+    (function () {
+      // Safe Storage (Anti error jika localStorage dibatasi browser/webview)
+      const memoryFallback = {};
+      const safeStorage = {
+        get: function (key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return memoryFallback[key] || null;
           }
-        };
-        cal.appendChild(cell);
-      }
-    }
+        },
+        set: function (key, val) {
+          try {
+            window.localStorage.setItem(key, val);
+          } catch (e) {
+            memoryFallback[key] = val;
+          }
+        }
+      };
 
-    function sendReportToBot() {
-      const tasks = store.tasksByDate[TODAY] || [];
-      const total = tasks.length;
-      const done = tasks.filter(t => t.done).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
-      const lines = tasks.map(t => `${t.done ? '✅' : '⬜'} ${t.title}`).join('\n');
-      const report = `☁️ LAPORAN MISI HARIAN (${TODAY})\nProgres: ${done}/${total} (${pct}%)\n\n${lines || 'Belum ada misi.'}`;
-
-      if (tg && tg.sendData) {
+      const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      if (tg) {
         try {
-          tg.sendData(report);
-          return;
-        } catch (e) {}
+          tg.ready();
+          tg.expand();
+          if (tg.setHeaderColor) tg.setHeaderColor('#15101b');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#0c0a0e');
+          const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+          if (user && user.first_name) {
+            document.getElementById('greetingTitle').textContent = 'Misi ' + user.first_name;
+          }
+        } catch (err) {}
       }
 
-      document.getElementById('modalReportText').textContent = report;
-      document.getElementById('reportModal').classList.add('open');
-    }
+      function showToast(msg) {
+        const toast = document.getElementById('toastBox');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2000);
+      }
 
-    function closeModal() {
-      document.getElementById('reportModal').classList.remove('open');
-    }
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
 
-    function switchMainTab(tab, btn) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('viewTasks').classList.toggle('active', tab === 'tasks');
-      document.getElementById('viewReports').classList.toggle('active', tab === 'reports');
-    }
+      const TODAY = getTodayKey();
+      const STORAGE_KEY = 'akatsuki_tracker_v2';
 
-    function switchReport(panel, btn) {
-      document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.report-panel').forEach(p => p.classList.remove('active'));
-      if (panel === 'daily') document.getElementById('panelDaily').classList.add('active');
-      if (panel === 'weekly') document.getElementById('panelWeekly').classList.add('active');
-      if (panel === 'monthly') document.getElementById('panelMonthly').classList.add('active');
-    }
+      let store = {};
+      try {
+        store = JSON.parse(safeStorage.get(STORAGE_KEY) || '{}');
+      } catch (e) {
+        store = {};
+      }
+      if (!store || typeof store !== 'object') store = {};
+      if (!store.history) store.history = {};
+      if (!store.tasksByDate) store.tasksByDate = {};
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-      }[m]));
-    }
+      if (!Array.isArray(store.tasksByDate[TODAY])) {
+        store.tasksByDate[TODAY] = [
+          { id: 101, title: 'Selesaikan pekerjaan prioritas utama', cat: 'S-Rank • Utama', done: false },
+          { id: 102, title: 'Belajar / upgrade skill 30 menit', cat: 'B-Rank • Belajar', done: false },
+          { id: 103, title: 'Olahraga ringan & minum cukup air', cat: 'C-Rank • Latihan', done: false }
+        ];
+      }
 
-    document.getElementById('taskInput').addEventListener('keypress', e => {
-      if (e.key === 'Enter') addTask();
-    });
+      function saveData() {
+        const tasks = store.tasksByDate[TODAY] || [];
+        const total = tasks.length;
+        const done = tasks.filter(function (t) { return t.done; }).length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+        store.history[TODAY] = { done: done, total: total, pct: pct };
+        safeStorage.set(STORAGE_KEY, JSON.stringify(store));
+      }
 
-    renderTasks();
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m];
+        });
+      }
+
+      function updateItachiState(pct, doneCount) {
+        const hero = document.getElementById('heroSection');
+        const eNormal = document.getElementById('eyesNormal');
+        const eSharingan = document.getElementById('eyesSharingan');
+        const eMangekyou = document.getElementById('eyesMangekyou');
+        const status = document.getElementById('heroStatus');
+        const rankPill = document.getElementById('ninjaRank');
+
+        hero.classList.remove('active-sharingan', 'complete-mode');
+        eNormal.style.display = 'none';
+        eSharingan.style.display = 'none';
+        eMangekyou.style.display = 'none';
+
+        if (pct === 100 && doneCount > 0) {
+          hero.classList.add('complete-mode');
+          eMangekyou.style.display = 'block';
+          status.textContent = '🐦‍⬛ Mangekyou Sharingan! Semua misi tuntas!';
+        } else if (pct > 0) {
+          hero.classList.add('active-sharingan');
+          eSharingan.style.display = 'block';
+          status.textContent = '👁️ Sharingan Aktif — Teruskan fokusmu!';
+        } else {
+          eNormal.style.display = 'block';
+          status.textContent = 'Mode Tenang — Mulai selesaikan misimu';
+        }
+
+        if (pct === 100 && doneCount > 0) rankPill.textContent = '👑 S-Rank Akatsuki';
+        else if (pct >= 70) rankPill.textContent = '⚔️ Kapten ANBU';
+        else if (pct >= 40) rankPill.textContent = '🔥 Jonin';
+        else if (pct > 0) rankPill.textContent = '🍃 Chunin';
+        else rankPill.textContent = '🌱 Genin';
+      }
+
+      function buildReportText() {
+        const tasks = store.tasksByDate[TODAY] || [];
+        const total = tasks.length;
+        const done = tasks.filter(function (t) { return t.done; }).length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+        const lines = tasks.map(function (t) {
+          return (t.done ? '✅ ' : '⬜ ') + t.title;
+        }).join('\n');
+
+        return '☁️ LAPORAN MISI HARIAN (' + TODAY + ')\n' +
+               'Pencapaian: ' + done + '/' + total + ' (' + pct + '%)\n\n' +
+               (lines || 'Belum ada daftar misi.');
+      }
+
+      function renderAll() {
+        const tasks = store.tasksByDate[TODAY] || [];
+        const list = document.getElementById('taskList');
+        list.innerHTML = '';
+
+        if (tasks.length === 0) {
+          list.innerHTML = '<div class="empty-state">Belum ada misi hari ini. Ketik targetmu di atas lalu tekan <b>+ Misi</b>.</div>';
+        } else {
+          tasks.forEach(function (t) {
+            const div = document.createElement('div');
+            div.className = 'task-item' + (t.done ? ' done' : '');
+
+            const check = document.createElement('div');
+            check.className = 'check-circle';
+            check.textContent = t.done ? '✓' : '';
+            check.addEventListener('click', function () { toggleTask(t.id); });
+
+            const info = document.createElement('div');
+            info.className = 'task-info';
+            info.innerHTML = '<div class="task-title">' + escapeHtml(t.title) + '</div>' +
+                             '<span class="task-tag">' + escapeHtml(t.cat) + '</span>';
+            info.addEventListener('click', function () { toggleTask(t.id); });
+
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'btn-del';
+            del.textContent = '✕';
+            del.addEventListener('click', function () { deleteTask(t.id); });
+
+            div.appendChild(check);
+            div.appendChild(info);
+            div.appendChild(del);
+            list.appendChild(div);
+          });
+        }
+
+        const total = tasks.length;
+        const done = tasks.filter(function (t) { return t.done; }).length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        document.getElementById('pctText').textContent = pct + '%';
+        document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('countLabel').textContent = done + '/' + total + ' Selesai';
+        document.getElementById('statPct').textContent = pct + '%';
+        document.getElementById('statRatio').textContent = done + ' / ' + total;
+        document.getElementById('dailyBanner').style.display = (pct === 100 && total > 0) ? 'block' : 'none';
+        document.getElementById('dailyReportText').textContent = buildReportText();
+
+        updateItachiState(pct, done);
+        saveData();
+        renderWeekly();
+        renderMonthly();
+      }
+
+      function addTask() {
+        const input = document.getElementById('taskInput');
+        const cat = document.getElementById('catInput').value;
+        const title = input.value.trim();
+        if (!title) {
+          showToast('Tulis nama misinya dulu ya!');
+          input.focus();
+          return;
+        }
+
+        store.tasksByDate[TODAY].push({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          title: title,
+          cat: cat,
+          done: false
+        });
+        input.value = '';
+        showToast('✅ Misi berhasil ditambahkan!');
+        renderAll();
+      }
+
+      function toggleTask(id) {
+        const tasks = store.tasksByDate[TODAY];
+        const item = tasks.find(function (t) { return t.id === id; });
+        if (item) {
+          item.done = !item.done;
+          renderAll();
+        }
+      }
+
+      function deleteTask(id) {
+        store.tasksByDate[TODAY] = store.tasksByDate[TODAY].filter(function (t) { return t.id !== id; });
+        showToast('🗑️ Misi dihapus');
+        renderAll();
+      }
+
+      function renderWeekly() {
+        const chart = document.getElementById('weeklyChart');
+        chart.innerHTML = '';
+        const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+        const now = new Date();
+        const currentDay = now.getDay();
+        const mondayOffset = currentDay === 0 ? -6 : 1 - currentDay;
+
+        let sumPct = 0;
+        let perfectDays = 0;
+
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(now);
+          d.setDate(now.getDate() + mondayOffset + i);
+          const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          const rec = store.history[key] || { pct: 0, total: 0 };
+          const pct = rec.pct || 0;
+
+          sumPct += pct;
+          if (pct === 100 && rec.total > 0) perfectDays++;
+
+          const col = document.createElement('div');
+          col.className = 'bar-col';
+          const stickClass = (pct === 100 && rec.total > 0) ? 'full' : (pct > 0 ? 'mid' : '');
+          const isToday = key === TODAY;
+
+          col.innerHTML =
+            '<span class="bar-val">' + pct + '%</span>' +
+            '<div class="bar-stick ' + stickClass + '" style="height: ' + Math.max(pct, 6) + '%"></div>' +
+            '<span class="bar-day ' + (isToday ? 'today' : '') + '">' + dayNames[d.getDay()] + '</span>';
+          chart.appendChild(col);
+        }
+
+        document.getElementById('weekAvg').textContent = Math.round(sumPct / 7) + '%';
+        document.getElementById('weekPerfect').textContent = perfectDays + ' Hari';
+      }
+
+      function renderMonthly() {
+        const cal = document.getElementById('monthlyCal');
+        cal.innerHTML = '';
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const key = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+          const rec = store.history[key];
+          const cell = document.createElement('div');
+          cell.className = 'cal-cell';
+          if (key === TODAY) cell.classList.add('today');
+          if (rec && rec.total > 0) {
+            if (rec.pct === 100) cell.classList.add('full');
+            else if (rec.pct > 0) cell.classList.add('partial');
+          }
+          cell.textContent = day;
+          cell.addEventListener('click', function () {
+            const detail = document.getElementById('calDetail');
+            if (!rec || rec.total === 0) {
+              detail.textContent = 'Tanggal ' + day + '/' + (month + 1) + '/' + year + ': Belum ada catatan misi.';
+            } else {
+              detail.textContent = 'Tanggal ' + day + '/' + (month + 1) + '/' + year + ': ' + rec.done + '/' + rec.total + ' misi selesai (' + rec.pct + '%).';
+            }
+          });
+          cal.appendChild(cell);
+        }
+      }
+
+      // Event Listeners Tombol Utama
+      document.getElementById('btnAddTask').addEventListener('click', addTask);
+      document.getElementById('taskInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addTask();
+        }
+      });
+
+      document.getElementById('tabBtnTasks').addEventListener('click', function () {
+        this.classList.add('active');
+        document.getElementById('tabBtnReports').classList.remove('active');
+        document.getElementById('viewTasks').classList.add('active');
+        document.getElementById('viewReports').classList.remove('active');
+      });
+
+      document.getElementById('tabBtnReports').addEventListener('click', function () {
+        this.classList.add('active');
+        document.getElementById('tabBtnTasks').classList.remove('active');
+        document.getElementById('viewReports').classList.add('active');
+        document.getElementById('viewTasks').classList.remove('active');
+        renderAll();
+      });
+
+      document.querySelectorAll('.sub-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.sub-tab').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-panel');
+          document.querySelectorAll('.report-panel').forEach(function (p) { p.classList.remove('active'); });
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+
+      document.getElementById('btnCopyReport').addEventListener('click', function () {
+        const text = buildReportText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('📋 Laporan disalin ke clipboard!');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 Laporan disalin!');
+      }
+
+      document.getElementById('btnShareReport').addEventListener('click', function () {
+        const text = buildReportText();
+        const shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(' ') + '&text=' + encodeURIComponent(text);
+        if (tg && tg.openTelegramLink) {
+          tg.openTelegramLink(shareUrl);
+        } else {
+          window.open(shareUrl, '_blank');
+        }
+      });
+
+      renderAll();
+    })();
   </script>
 </body>
 </html>
